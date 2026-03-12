@@ -1,0 +1,23 @@
+import discord
+from discord.ext import commands
+import os
+import random
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+ideas = ["Plastik şişeden saksı:Kullanılmış plastik şişeleri kesip boyayarak küçük bitkiler için saksı yapabilirsin.","Kavanozdan kalemlik:Eski cam kavanozları boyayıp süsleyerek masa için kalemlik olarak kullanabilirsin.","Eski tişörtten bez çanta:Kullanılmayan tişörtleri kesip dikerek alışveriş çantası yapabilirsin.","Yumurta kolisinden fide kabı:Karton yumurta kolileri küçük bitki fideleri yetiştirmek için kullanılabilir.","Plastik kapaklardan mozaik tablo:Farklı renklerde kapaklar kullanarak bir pano veya tablo oluşturabilirsin."]
+number = int(input("1 ile 5 arasında bir rakam yazınız."))
+
+idea = ideas[number-1]
+print(idea)
+
+new_idea = input("Listeye eklemek istediğiniz bir fikir var mı?")
+if new_idea == "yes":
+    newest_idea = input("Fikrinizi yazınız.")
+    ideas.append(newest_idea)
+    print(ideas)
+
+
